@@ -1,69 +1,133 @@
-import Image from "next/image";
+import { me, projects, skills } from "./data";
+
+const wrap = "mx-auto max-w-4xl px-6";
+const link =
+  "font-semibold underline decoration-2 underline-offset-4 hover:text-leaf";
+const input =
+  "mt-1 w-full rounded-lg border-2 border-ink bg-white p-3 font-normal";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      <header className="bg-marigold">
+        <div className={wrap}>
+          <nav className="flex flex-wrap gap-6 py-6">
+            <a className={link} href="#projects">
+              Projects
+            </a>
+            <a className={link} href="#about">
+              About
+            </a>
+            <a className={link} href="#contact">
+              Contact
+            </a>
+          </nav>
+          <h1 className="pt-12 text-6xl font-extrabold leading-none tracking-tight sm:text-8xl">
+            {me.name}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 text-2xl font-semibold">{me.role}</p>
+          <p className="mt-2 max-w-xl text-lg">{me.intro}</p>
+          <a
+            href="/resume.pdf"
+            download
+            className="mt-8 mb-16 inline-block rounded-full bg-ink px-6 py-3 font-semibold text-paper"
+          >
+            Download resume
+          </a>
+        </div>
+      </header>
+
+      <section id="projects" className={`${wrap} py-16`}>
+        <h2 className="text-3xl font-bold">Projects</h2>
+        {projects.map((p) => (
+          <article key={p.name} className="mt-8 border-t-2 border-ink pt-6">
+            <h3 className="text-4xl font-bold">{p.name}</h3>
+            <p className="mt-1 text-leaf">{p.kind}</p>
+            <p className="mt-3 max-w-xl text-lg">{p.text}</p>
+            <p className="mt-2 text-sm">{p.tech}</p>
+            <div className="mt-4 flex gap-6">
+              <a
+                className={link}
+                href={p.live}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View live site
+              </a>
+              {p.code && (
+                <a
+                  className={link}
+                  href={p.code}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View code
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section id="about" className="bg-ink text-paper">
+        <div className={`${wrap} py-16`}>
+          <h2 className="text-3xl font-bold">About</h2>
+          <p className="mt-4 max-w-xl text-lg">
+            I work as a freelance junior web developer. I hold a BSc in Computer
+            Science and Engineering.
           </p>
+          <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+            {Object.entries(skills).map(([group, list]) => (
+              <div key={group}>
+                <dt className="font-bold text-marigold">{group}</dt>
+                <dd>{list}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      <footer id="contact" className={`${wrap} py-16`}>
+        <h2 className="text-3xl font-bold">Contact</h2>
+        <form
+          action="https://formspree.io/f/xwpoldjn"
+          method="POST"
+          className="mt-6 grid max-w-xl gap-4"
+        >
+          <label className="font-semibold">
+            Name
+            <input name="name" required className={input} />
+          </label>
+          <label className="font-semibold">
+            Email
+            <input name="email" type="email" required className={input} />
+          </label>
+          <label className="font-semibold">
+            Message
+            <textarea name="message" rows={5} required className={input} />
+          </label>
+          <button
+            type="submit"
+            className="justify-self-start rounded-full bg-ink px-6 py-3 font-semibold text-paper"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            Send message
+          </button>
+        </form>
+        <div className="mt-10 flex flex-wrap gap-6">
+          <a className={link} href={`mailto:${me.email}`}>
+            Email
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a className={link} href={me.github}>
+            GitHub
+          </a>
+          <a className={link} href={me.linkedin}>
+            LinkedIn
+          </a>
+          <a className={link} href={me.leetcode}>
+            LeetCode
           </a>
         </div>
-      </main>
-    </div>
+      </footer>
+    </main>
   );
 }
